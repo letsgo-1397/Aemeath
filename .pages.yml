@@ -1,0 +1,110 @@
+media:
+  input: public/assets/uploads
+  output: /assets/uploads
+  categories: [ image ]
+
+content:
+  - name: posts
+    label: 博客文章
+    type: collection
+    path: src/content/posts
+    format: yaml-frontmatter
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [ title, published, category, pinned, draft ]
+      primary: title
+      sort: [ published, title ]
+      default:
+        sort: published
+        order: desc
+    fields:
+      - name: title
+        label: 文章标题
+        type: string
+        required: true
+      - name: published
+        label: 发布日期
+        type: date
+        required: true
+        options:
+          time: false
+          format: yyyy-MM-dd
+      - name: description
+        label: 文章摘要
+        type: text
+      - name: image
+        label: 封面图片
+        type: image
+      - name: category
+        label: 分类
+        type: string
+        default: 随笔
+      - name: tags
+        label: 标签
+        type: string
+        list: true
+      - name: pinned
+        label: 置顶文章
+        type: boolean
+        default: false
+      - name: draft
+        label: 存为草稿（不公开）
+        type: boolean
+        default: false
+      - name: body
+        label: 正文内容
+        type: rich-text
+
+  - name: site_settings
+    label: 站点基础信息
+    type: file
+    path: src/data/site-settings.json
+    format: json
+    fields:
+      - name: siteTitle
+        label: 站点名称
+        type: string
+        required: true
+      - name: siteSubtitle
+        label: 首页副标题
+        type: string
+        required: true
+      - name: siteDescription
+        label: 站点简介（SEO）
+        type: text
+      - name: profileName
+        label: 博主昵称
+        type: string
+        required: true
+      - name: profileBio
+        label: 侧边栏个人简介
+        type: string
+      - name: profileAvatar
+        label: 头像图片
+        type: image
+      - name: announcementTitle
+        label: 左侧公告标题
+        type: string
+      - name: announcementContent
+        label: 左侧公告内容
+        type: text
+
+  - name: about_page
+    label: 关于我页面
+    type: file
+    path: src/content/spec/about.md
+    format: yaml-frontmatter
+    fields:
+      - name: body
+        label: 页面内容
+        type: rich-text
+
+  - name: guestbook_page
+    label: 留言板说明
+    type: file
+    path: src/content/spec/guestbook.md
+    format: yaml-frontmatter
+    fields:
+      - name: body
+        label: 页面说明文字
+        type: rich-text

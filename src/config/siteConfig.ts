@@ -1,3 +1,4 @@
+import siteSettings from "../data/site-settings.json";
 import type { SiteConfig } from "@/types/siteConfig";
 
 // 定义站点语言
@@ -6,10 +7,10 @@ const SITE_LANG = "zh_CN";
 
 export const siteConfig: SiteConfig = {
 	// 站点标题
-	title: "斐·语",
+	title: siteSettings.siteTitle,
 
 	// 站点副标题
-	subtitle: "探索数学、文字以及AI生活",
+	subtitle: siteSettings.siteSubtitle,
 
 	// Aemeath 主题版本
 	themeVersion: "V4.3.0",
@@ -18,8 +19,7 @@ export const siteConfig: SiteConfig = {
 	site_url: "https://mathrank.top",
 
 	// 站点描述
-	description:
-		"记录数学思考、开发实践与日常灵感的个人空间。",
+	description: siteSettings.siteDescription,
 
 	// 站点关键词
 	keywords: [
@@ -85,11 +85,11 @@ export const siteConfig: SiteConfig = {
 		// 4. 网络图片: { type: "url", value: "https://example.com/logo.png", alt: "Logo" }
 		logo: {
 			type: "image",
-			value: "/assets/peppa-avatar.png",
-			alt: "斐·语",
+			value: siteSettings.profileAvatar || "/assets/peppa-avatar.png",
+			alt: siteSettings.siteTitle,
 		},
 		// 导航栏标题
-		title: "斐·语",
+		title: siteSettings.siteTitle,
 		// 全宽导航栏，导航栏是否占满屏幕宽度
 		widthFull: false,
 		// 导航菜单对齐方式，left：左对齐，center：居中

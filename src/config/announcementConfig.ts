@@ -1,8 +1,9 @@
+import siteSettings from "../data/site-settings.json";
 import type { AnnouncementConfig } from "../types/announcementConfig";
 
 export const announcementConfig: AnnouncementConfig = {
-	title: "欢迎来到 斐·语",
-	content: "这里是记录数学思考、开发实践与日常灵感的个人空间，欢迎常来看看！",
+	title: siteSettings.announcementTitle,
+	content: siteSettings.announcementContent,
 	closable: true,
 	links: [
 		{ enable: true, text: "关于本站", url: "/about/", external: false },

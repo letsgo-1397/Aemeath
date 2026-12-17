@@ -1,9 +1,10 @@
+import siteSettings from "../data/site-settings.json";
 import type { ProfileConfig } from "../types/profileConfig";
 
 export const profileConfig: ProfileConfig = {
-	avatar: "/assets/peppa-avatar.png",
-	name: "斐·语",
-	bio: "探索数学、文字以及AI生活",
+	avatar: siteSettings.profileAvatar || "/assets/peppa-avatar.png",
+	name: siteSettings.profileName,
+	bio: siteSettings.profileBio,
 	links: [
 		{
 			name: "GitHub",
