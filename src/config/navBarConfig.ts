@@ -40,29 +40,6 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 	// 留言板
 	links.push(LinkPresets.Guestbook);
 
-	// 我的及其子菜单
-	links.push({
-		name: "我的",
-		url: "#",
-		icon: "material-symbols:person",
-		children: [
-			// 相册
-			LinkPresets.Gallery,
-
-			// 账单
-			LinkPresets.Bills,
-
-			// 追番
-			LinkPresets.Anime,
-
-			// 番组计划
-			LinkPresets.Bangumi,
-
-			// 工具
-			LinkPresets.Tools,
-		],
-	});
-
 	// 关于及其子菜单
 	links.push({
 		name: "关于",
