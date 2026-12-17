@@ -2,7 +2,7 @@ import type { ProfileConfig } from "../types/profileConfig";
 
 export const profileConfig: ProfileConfig = {
 	avatar: "/assets/peppa-avatar.png",
-	name: "MathRank",
+	name: "斐·语",
 	bio: "独立探索者 · 记录数学、代码与数字生活",
 	links: [
 		{

@@ -1,5 +1,5 @@
 ---
-title: 你好，MathRank 新站上线！
+title: 你好，斐·语新站上线！
 published: 2026-12-17
 description: 欢迎来到全新的个人博客空间，记录数学、代码与生活点滴。
 image: /assets/images/wallpaper/homepage-anniversary-blossoms.webp
@@ -9,7 +9,7 @@ pinned: true
 draft: false
 ---
 
-欢迎来到全新的 **MathRank** 个人主页！
+欢迎来到全新的 **斐·语** 个人主页！
 
 这里基于 **Astro + Aemeath** 搭建，支持暗黑模式、双主题切换（Aemeath / Pure）、Pagefind 全文搜索、代码高亮与 KaTeX 数学公式渲染。
 

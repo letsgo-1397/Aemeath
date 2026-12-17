@@ -47,10 +47,6 @@ interface StickerItem {
 
 const stickerImages: StickerItem[] = [
 	{
-		key: "quote",
-		src: url("/images/home-stickers/claudecode.webp"),
-	},
-	{
 		key: "anniversary-77",
 		src: url("/images/home-stickers/anniversary-77.webp"),
 		initialStyle: "inset: 23.4649% auto auto 29.8958%;",
@@ -135,10 +131,7 @@ const optimizedStickers = await Promise.all(stickerImages.map(async (sticker) =>
 	};
 }));
 
-const quoteSticker = optimizedStickers.find((sticker) => sticker.key === "quote");
-const floatingStickerImages = optimizedStickers.filter(
-	(sticker) => sticker.key !== "quote",
-);
+const floatingStickerImages = optimizedStickers;
 const mobileStickerKeys = [
 	"coder",
 	"brown-lightning",
@@ -224,19 +217,6 @@ const mobileStickerKeys = [
 					loading="eager"
 					fetchpriority="high"
 				/>
-				{quoteSticker && (
-					<img
-						class="home-wallpaper-card__avatar-sticker"
-						src={quoteSticker.src}
-						alt=""
-						aria-hidden="true"
-						draggable="false"
-						style="width: min(78px, 18vw) !important; height: auto !important; max-width: none !important; max-height: none !important; object-fit: contain !important; object-position: center !important; transform: translate(-7.030914px, -3.092804px);"
-						loading="eager"
-						decoding="async"
-						referrerpolicy="no-referrer"
-					/>
-				)}
 			</div>
 
 			<p class="home-wallpaper-card__identity">

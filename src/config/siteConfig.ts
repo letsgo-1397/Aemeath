@@ -6,7 +6,7 @@ const SITE_LANG = "zh_CN";
 
 export const siteConfig: SiteConfig = {
 	// 站点标题
-	title: "MathRank",
+	title: "斐·语",
 
 	// 站点副标题
 	subtitle: "探索数学、文字以及AI生活",
@@ -23,6 +23,7 @@ export const siteConfig: SiteConfig = {
 
 	// 站点关键词
 	keywords: [
+		"斐·语",
 		"MathRank",
 		"Aemeath",
 		"Astro",
@@ -85,10 +86,10 @@ export const siteConfig: SiteConfig = {
 		logo: {
 			type: "image",
 			value: "/assets/peppa-avatar.png",
-			alt: "MathRank",
+			alt: "斐·语",
 		},
 		// 导航栏标题
-		title: "MathRank",
+		title: "斐·语",
 		// 全宽导航栏，导航栏是否占满屏幕宽度
 		widthFull: false,
 		// 导航菜单对齐方式，left：左对齐，center：居中
