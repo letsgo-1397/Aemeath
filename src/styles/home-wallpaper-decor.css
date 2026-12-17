@@ -781,15 +781,11 @@ html.is-page-transitioning #wallpaper-wrapper.homepage-fullscreen-decor {
 	padding: 0;
 	border: 0;
 	background: transparent;
-	cursor: grab;
-	pointer-events: auto;
-	touch-action: none;
+	cursor: default;
+	pointer-events: none;
+	touch-action: auto;
 	user-select: none;
-}
-
-.home-wallpaper-sticker:active,
-.home-wallpaper-sticker.is-dragging {
-	cursor: grabbing;
+	-webkit-user-drag: none;
 }
 
 .home-wallpaper-sticker--fixed {

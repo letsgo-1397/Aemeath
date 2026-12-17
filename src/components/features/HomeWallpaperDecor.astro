@@ -45,7 +45,17 @@ const socialLinks = [
 	},
 ];
 
-const stickerImages = [
+interface StickerItem {
+	key: string;
+	src: string;
+	initialStyle?: string;
+	defaultStyle?: string;
+	nationalDayStyle?: string;
+	mobileStyle?: string;
+	mobileAnchor?: string;
+}
+
+const stickerImages: StickerItem[] = [
 	{
 		key: "quote",
 		src: url("/images/home-stickers/claudecode.webp"),
@@ -62,19 +72,6 @@ const stickerImages = [
 		src: url("/monthly-2026-08/loading-girl.webp"),
 		initialStyle: "inset: 83.320066% auto auto 18.718750%;",
 		mobileStyle: "inset: auto auto 3% 29.5%;",
-	},
-	{
-		key: "blonde",
-		src: url("/images/home-stickers/blonde-idol.webp"),
-		initialStyle: "inset: 42.073794% auto auto 56.985938%;",
-		defaultStyle: "inset: 42.073794% auto auto 56.985938%;",
-		nationalDayStyle: "inset: 42.1053% auto auto 59.4271%;",
-		mobileStyle: "inset: auto auto 3% 55.5%;",
-	},
-	{
-		key: "dark",
-		src: url("/images/home-stickers/dark-haired-girl.webp"),
-		initialStyle: "inset: 36.321820% auto auto 36.997969%;",
 	},
 	{
 		key: "pink-bows",
@@ -154,7 +151,6 @@ const floatingStickerImages = optimizedStickers.filter(
 );
 const mobileStickerKeys = [
 	"coder",
-	"blonde",
 	"brown-lightning",
 	"blue-witch",
 	"anniversary-77",
@@ -190,6 +186,7 @@ const mobileStickerKeys = [
 					alt=""
 					width={sticker.width}
 					height={sticker.height}
+					draggable="false"
 					style="width: 100% !important; height: auto !important; max-height: none !important; object-fit: contain !important;"
 					loading="eager"
 					fetchpriority="low"
@@ -231,7 +228,7 @@ const mobileStickerKeys = [
 		<div class="home-wallpaper-card__content">
 			<div class="home-wallpaper-card__avatar-wrap">
 				<ImageWrapper
-					src={profileConfig.avatar || "/assets/ai-xiaoai-avatar.png"}
+					src={profileConfig.avatar || "/assets/peppa-avatar.png"}
 					alt={`${profileConfig.name}头像`}
 					class="home-wallpaper-card__avatar"
 					loading="eager"

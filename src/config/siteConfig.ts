@@ -9,7 +9,7 @@ export const siteConfig: SiteConfig = {
 	title: "MathRank",
 
 	// 站点副标题
-	subtitle: "探索数学、代码与数字生活",
+	subtitle: "探索数学、文字以及AI生活",
 
 	// Aemeath 主题版本
 	themeVersion: "V4.3.0",
@@ -57,19 +57,19 @@ export const siteConfig: SiteConfig = {
 	// Favicon 配置
 	favicon: [
 		{
-			src: "/favicon/xiaoai-avatar-512.png?v=20261028",
+			src: "/favicon/peppa-avatar-512.png",
 			sizes: "512x512",
 		},
 		{
-			src: "/favicon/xiaoai-avatar-192.png?v=20261028",
+			src: "/favicon/peppa-avatar-192.png",
 			sizes: "192x192",
 		},
 		{
-			src: "/favicon/xiaoai-avatar-180.png?v=20261028",
+			src: "/favicon/peppa-avatar-180.png",
 			sizes: "180x180",
 		},
 		{
-			src: "/favicon/xiaoai-avatar-32.png?v=20261028",
+			src: "/favicon/peppa-avatar-32.png",
 			sizes: "32x32",
 		},
 	],
@@ -84,7 +84,7 @@ export const siteConfig: SiteConfig = {
 		// 4. 网络图片: { type: "url", value: "https://example.com/logo.png", alt: "Logo" }
 		logo: {
 			type: "image",
-			value: "/assets/ai-xiaoai-avatar.png?v=20261028",
+			value: "/assets/peppa-avatar.png",
 			alt: "MathRank",
 		},
 		// 导航栏标题
