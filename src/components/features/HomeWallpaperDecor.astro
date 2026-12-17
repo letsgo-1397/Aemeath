@@ -8,8 +8,6 @@ import { url } from "@/utils/url-utils";
 
 const quickLinks = [
 	{ label: "文章", href: url("/archive/") },
-	{ label: "友链", href: url("/friends/") },
-	{ label: "朋友圈", href: url("/moments/") },
 	{ label: "留言板", href: url("/guestbook/") },
 	{ label: "关于", href: url("/about/") },
 ];
@@ -35,15 +33,7 @@ const cardOrnaments = [
 	},
 ];
 
-const socialLinks = [
-	...profileConfig.links,
-	{
-		name: "RSS",
-		icon: "material-symbols:rss-feed-rounded",
-		url: url("/rss.xml"),
-		showName: false,
-	},
-];
+const socialLinks = [...profileConfig.links];
 
 interface StickerItem {
 	key: string;

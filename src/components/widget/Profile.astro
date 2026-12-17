@@ -19,14 +19,7 @@ const showUmamiStats = Boolean(
 		umamiAnalytics.shareApiBase &&
 		umamiAnalytics.showSiteStats !== false,
 );
-const socialLinks = [
-	...profileConfig.links,
-	{
-		name: "RSS",
-		icon: "material-symbols:rss-feed-rounded",
-		url: url("/rss.xml"),
-	},
-];
+const socialLinks = [...profileConfig.links];
 ---
 
 <div class:list={["profile-card", "card-base", className]} style={style}>

@@ -37,12 +37,6 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 	// 站点统计
 	links.push(LinkPresets.Analytics);
 
-	// 友链
-	links.push(LinkPresets.Friends);
-
-	// 朋友圈
-	links.push(LinkPresets.Moments);
-
 	// 留言板
 	links.push(LinkPresets.Guestbook);
 
@@ -91,9 +85,6 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 			LinkPresets.BlogChangelog,
 		],
 	});
-
-	// 开往：独立博客友链接力，放在“关于”右侧
-	links.push(LinkPresets.Travellings);
 
 	// 文档链接
 	// links.push({

@@ -86,14 +86,6 @@ const getLinkIcon = (item: NavBarLink, fallback: string) =>
 
 		{profileConfig.links.length > 0 && (
 			<div class="mobile-profile-links" aria-label="个人社交链接">
-				<a
-					class="mobile-profile-social"
-					href={url("/rss.xml")}
-					aria-label="RSS订阅"
-					title="RSS订阅"
-				>
-					<Icon is:inline name="material-symbols:rss-feed-rounded" aria-hidden="true" />
-				</a>
 				{profileConfig.links.map((link) =>
 					link.url.startsWith("copy:") ? (
 						<button

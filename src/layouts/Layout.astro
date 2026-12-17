@@ -4,7 +4,6 @@ import La51Analytics from "@components/analytics/La51Analytics.astro";
 import MicrosoftClarity from "@components/analytics/MicrosoftClarity.astro";
 import UmamiAnalytics from "@components/analytics/UmamiAnalytics.astro";
 import UmamiMetrics from "@components/analytics/UmamiMetrics.astro";
-import FriendsRuntimeManager from "@components/friends/FriendsRuntimeManager.astro";
 import ChangelogManager from "@components/features/ChangelogManager.astro";
 import FancyboxManager from "@components/features/FancyboxManager.astro";
 import FontSetup from "@components/features/FontSetup.astro";
@@ -632,13 +631,6 @@ const canonicalUrl = new URL(
 
     <slot name="head" />
 
-    <link
-      rel="alternate"
-      type="application/rss+xml"
-      title={profileConfig.name}
-      href={`${Astro.site}rss.xml`}
-    />
-
     <!-- Font Setup (Astro Font API) -->
     <FontSetup />
   </head>
@@ -676,7 +668,6 @@ const canonicalUrl = new URL(
     <FancyboxManager />
     <ChangelogManager />
     <RecommendedStarFlowManager />
-    <FriendsRuntimeManager />
     <WalineManager />
   </body>
 </html>
