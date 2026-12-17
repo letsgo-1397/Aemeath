@@ -20,5 +20,17 @@ export const profileConfig: ProfileConfig = {
 			url: "https://github.com/letsgo-1397",
 			showName: false,
 		},
+		{
+			name: "QQ",
+			icon: "fa7-brands:qq",
+			url: "copy:2450910001",
+			showName: false,
+		},
+		{
+			name: "邮箱",
+			icon: "material-symbols:mail-outline-rounded",
+			url: "copy:2450910001@qq.com",
+			showName: false,
+		},
 	],
 };

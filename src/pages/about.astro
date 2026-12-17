@@ -3,8 +3,9 @@ import { getEntry, render } from "astro:content";
 import Markdown from "@components/common/Markdown.astro";
 import { Icon } from "astro-icon/components";
 import ImageWrapper from "@/components/common/ImageWrapper.astro";
-import { getEnabledFriends, profileConfig, siteConfig } from "@/config";
+import { profileConfig, siteConfig } from "@/config";
 import { serviceConfig } from "@/config/serviceConfig";
+import aboutSettings from "@/data/about-settings.json";
 import { blogChangelogEntries } from "@/data/blog-changelog";
 import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
@@ -22,7 +23,6 @@ if (!openSourcePost) {
 	throw new Error("About page open-source repositories not found");
 }
 const { Content: OpenSourceContent } = await render(openSourcePost);
-const friendCount = getEnabledFriends().length;
 const changelogDateCounts = new Map<string, number>();
 for (const entry of blogChangelogEntries) {
 	changelogDateCounts.set(
@@ -76,38 +76,40 @@ const aboutChangelogEntries = aboutChangelogMilestones.flatMap((milestone) => {
 	];
 });
 
-const personalProjects: { title: string; description: string; tags: string[]; tone: string; icon: string }[] = [];
-
-const interests: string[] = [];
-const stack: string[] = [];
+const interests: string[] = Array.isArray(aboutSettings.interests)
+	? aboutSettings.interests
+	: [];
+const stack: string[] = Array.isArray(aboutSettings.stack)
+	? aboutSettings.stack
+	: [];
 const serverStatusEndpoint = serviceConfig.serverStatusUrl;
 const serverStats = [
 	{
 		key: "cpu",
 		label: "处理器",
 		value: "—",
-		detail: "请配置自己的状态接口",
+		detail: "正在获取状态...",
 		icon: "material-symbols:memory-rounded",
 	},
 	{
 		key: "memory",
 		label: "内存",
 		value: "—",
-		detail: "请配置自己的状态接口",
+		detail: "正在获取状态...",
 		icon: "material-symbols:memory-alt-rounded",
 	},
 	{
 		key: "disk",
 		label: "存储",
 		value: "—",
-		detail: "请配置自己的状态接口",
+		detail: "正在获取状态...",
 		icon: "material-symbols:database",
 	},
 	{
 		key: "system",
 		label: "系统",
 		value: "—",
-		detail: "请配置自己的状态接口",
+		detail: "正在获取状态...",
 		icon: "material-symbols:dns",
 	},
 ];
@@ -146,13 +148,13 @@ const serverStats = [
 					<p class="profile-lead">{profileConfig.bio}</p>
 					<div class="profile-status" aria-label="当前状态">
 						<span class="profile-status__dot"></span>
-						<span>请填写自己的介绍与当前状态</span>
+						<span>{aboutSettings.statusText || profileConfig.bio}</span>
 					</div>
 				</div>
 			</div>
 
 			<div class="profile-actions" aria-label="个人主页操作">
-				<a class="profile-action profile-action--primary" href="https://github.com/Jarvis0227/Aemeath" target="_blank" rel="noopener noreferrer">
+				<a class="profile-action profile-action--primary" href={aboutSettings.githubUrl || "https://github.com/letsgo-1397"} target="_blank" rel="noopener noreferrer">
 					<Icon is:inline name="fa7-brands:github" aria-hidden="true" />
 					<span>查看 GitHub</span>
 					<Icon is:inline name="material-symbols:arrow-outward-rounded" aria-hidden="true" />
@@ -172,15 +174,6 @@ const serverStats = [
 			<a class="profile-tab" href="/blog-changelog/">
 				<Icon is:inline name="material-symbols:history-rounded" aria-hidden="true" />
 				<span>博客日志</span>
-			</a>
-			<a class="profile-tab" href="/friends/">
-				<Icon is:inline name="material-symbols:link-rounded" aria-hidden="true" />
-				<span>友链</span>
-				<em>{friendCount}</em>
-			</a>
-			<a class="profile-tab" href="/moments/">
-				<Icon is:inline name="material-symbols:rss-feed-rounded" aria-hidden="true" />
-				<span>朋友圈</span>
 			</a>
 		</nav>
 
@@ -202,37 +195,11 @@ const serverStats = [
 					</div>
 				</section>
 
-				<section class="profile-panel card-base" aria-labelledby="personal-projects-title">
-					<header class="profile-section-heading">
-						<div>
-							<p class="profile-section-kicker">MY PROJECTS</p>
-							<h2 id="personal-projects-title">本人项目</h2>
-						</div>
-						<span class="profile-section-note">持续迭代中</span>
-					</header>
-					<div class="project-grid">
-						{personalProjects.map((project) => (
-							<article class:list={["project-card", `project-card--${project.tone}`]}>
-								<span class="project-card__icon" aria-hidden="true"><Icon is:inline name={project.icon} /></span>
-								<span class="project-card__body">
-									<strong>{project.title}</strong>
-									<span>{project.description}</span>
-									<span class="project-card__tags">
-										{project.tags.map((tag) => <em>{tag}</em>)}
-									</span>
-								</span>
-							</article>
-						))}
-					</div>
-					<p class="project-continuation">暂无项目，请在关于页面添加自己的项目。</p>
-				</section>
-
 				<section class="profile-panel card-base profile-foundation-panel" aria-labelledby="profile-foundation-title">
 					<header class="profile-section-heading">
 						<h2 id="profile-foundation-title">站在巨人的肩膀上</h2>
-						<span class="profile-section-note">页面加载 · GitHub API</span>
 					</header>
-					<p class="profile-foundation-copy">我的博客源码开源在 Aemeath。本站基于 CuteLeaf 的 Firefly 主题继续二次创作，也在这里向原作者致谢。</p>
+					<p class="profile-foundation-copy">本站基于开源主题 <a href="https://github.com/Jarvis0227/Aemeath" target="_blank" rel="noopener noreferrer">Aemeath</a> 与 CuteLeaf 的 Firefly 主题搭建，向原作者致谢。</p>
 					<Markdown class="profile-foundation-list">
 						<OpenSourceContent />
 					</Markdown>
@@ -246,10 +213,12 @@ const serverStats = [
 						<Icon is:inline name="material-symbols:explore-rounded" aria-hidden="true" />
 						<h2 id="interests-title">正在关注</h2>
 					</header>
-					<p>请填写自己的兴趣和关注方向。</p>
-					<div class="chip-list">
-						{interests.map((item) => <span>{item}</span>)}
-					</div>
+					{aboutSettings.interestsIntro && <p>{aboutSettings.interestsIntro}</p>}
+					{interests.length > 0 && (
+						<div class="chip-list">
+							{interests.map((item) => <span>{item}</span>)}
+						</div>
+					)}
 				</section>
 
 				<section class="profile-panel profile-side-panel card-base" aria-labelledby="stack-title">
@@ -257,10 +226,12 @@ const serverStats = [
 						<Icon is:inline name="material-symbols:terminal-rounded" aria-hidden="true" />
 						<h2 id="stack-title">技术轨迹</h2>
 					</header>
-					<div class="stack-list">
-						{stack.map((item) => <span>{item}</span>)}
-					</div>
-					<p class="profile-side-note">工具会变化，解决问题的方式会留下。</p>
+					{stack.length > 0 && (
+						<div class="stack-list">
+							{stack.map((item) => <span>{item}</span>)}
+						</div>
+					)}
+					{aboutSettings.stackNote && <p class="profile-side-note">{aboutSettings.stackNote}</p>}
 				</section>
 
 				<section class="profile-panel profile-side-panel card-base" aria-labelledby="connect-title">
@@ -269,9 +240,20 @@ const serverStats = [
 						<h2 id="connect-title">保持联系</h2>
 					</header>
 					<div class="profile-connect-list">
-						<a href="https://github.com/Jarvis0227" target="_blank" rel="noopener noreferrer"><Icon is:inline name="fa7-brands:github" aria-hidden="true" /><span>GitHub</span><Icon class="profile-connect-arrow" is:inline name="material-symbols:arrow-outward-rounded" aria-hidden="true" /></a>
-						<span>请在 profileConfig.ts 中添加自己的社交链接。</span>
-
+						{aboutSettings.githubUrl && (
+							<a href={aboutSettings.githubUrl} target="_blank" rel="noopener noreferrer">
+								<Icon is:inline name="fa7-brands:github" aria-hidden="true" />
+								<span>GitHub</span>
+								<Icon class="profile-connect-arrow" is:inline name="material-symbols:arrow-outward-rounded" aria-hidden="true" />
+							</a>
+						)}
+						{aboutSettings.qq && (
+							<a href={`mailto:${aboutSettings.qq}@qq.com`} title="点击发送邮件或复制 QQ">
+								<Icon is:inline name="fa7-brands:qq" aria-hidden="true" />
+								<span>QQ · {aboutSettings.qq}</span>
+								<Icon class="profile-connect-arrow" is:inline name="material-symbols:arrow-outward-rounded" aria-hidden="true" />
+							</a>
+						)}
 					</div>
 				</section>
 
@@ -294,7 +276,7 @@ const serverStats = [
 							</div>
 						))}
 					</div>
-					<p class="profile-side-note server-note" data-server-note>实时刷新 · 每 1 秒更新一次</p>
+					<p class="profile-side-note server-note" data-server-note>实时刷新 · 每 3 秒更新一次</p>
 				</section>
 
 				<section class="profile-panel profile-side-panel card-base profile-mini-history" aria-labelledby="profile-history-title">
@@ -323,17 +305,6 @@ const serverStats = [
 				</section>
 			</aside>
 		</div>
-
-		<footer class="profile-footer card-base">
-			<div>
-				<span class="profile-footer__eyebrow">OPEN SOURCE, OPEN CHANNEL</span>
-				<strong>如果你也在把想法变成东西，欢迎来坐坐。</strong>
-			</div>
-			<div class="profile-footer__links">
-				<a href="/friends/">认识友链 <Icon is:inline name="material-symbols:arrow-right-alt-rounded" aria-hidden="true" /></a>
-				<a href="/moments/">看看朋友圈 <Icon is:inline name="material-symbols:arrow-right-alt-rounded" aria-hidden="true" /></a>
-			</div>
-		</footer>
 	</section>
 </MainGridLayout>
 
@@ -454,7 +425,7 @@ const serverStats = [
 
 				if (note) {
 					const stamp = data.timestamp ? new Date(data.timestamp).toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "刚刚";
-					note.textContent = `实时刷新 · 最近更新 ${stamp} · 每 1 秒检查一次`;
+					note.textContent = `实时刷新 · 最近更新 ${stamp} · 每 3 秒检查一次`;
 				}
 			};
 
@@ -487,7 +458,7 @@ const serverStats = [
 			};
 
 			refresh();
-			timer = window.setInterval(refresh, 1_000);
+			timer = window.setInterval(refresh, 3_000);
 			cleanups.push(() => {
 				window.clearInterval(timer);
 				requestController?.abort();

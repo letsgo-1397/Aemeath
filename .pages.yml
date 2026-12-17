@@ -94,6 +94,53 @@ content:
       - name: announcementContent
         label: 左侧公告内容
         type: text
+      - name: aboutStatus
+        label: 关于页 · 当前状态
+        type: string
+      - name: interestsIntro
+        label: 关于页 · 正在关注简介
+        type: text
+      - name: interests
+        label: 关于页 · 正在关注标签
+        type: string
+        list: true
+      - name: stack
+        label: 关于页 · 技术轨迹标签
+        type: string
+        list: true
+      - name: stackNote
+        label: 关于页 · 技术轨迹签名
+        type: string
+
+  - name: about_settings
+    label: 关于页侧栏配置
+    type: file
+    path: src/data/about-settings.json
+    format: json
+    fields:
+      - name: statusText
+        label: 顶部当前状态
+        type: string
+      - name: interestsIntro
+        label: 正在关注 · 简介
+        type: text
+      - name: interests
+        label: 正在关注 · 标签列表
+        type: string
+        list: true
+      - name: stack
+        label: 技术轨迹 · 标签列表
+        type: string
+        list: true
+      - name: stackNote
+        label: 技术轨迹 · 底部寄语
+        type: string
+      - name: qq
+        label: QQ 号码
+        type: string
+      - name: githubUrl
+        label: GitHub 主页链接
+        type: string
 
   - name: about_page
     label: 关于我页面
@@ -113,4 +160,14 @@ content:
     fields:
       - name: body
         label: 页面说明文字
+        type: rich-text
+
+  - name: about_open_source
+    label: 关于页 · 开源项目（留空即隐藏）
+    type: file
+    path: src/content/spec/about-open-source.md
+    format: yaml-frontmatter
+    fields:
+      - name: body
+        label: 开源项目内容
         type: rich-text
