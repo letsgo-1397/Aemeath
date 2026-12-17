@@ -94,23 +94,6 @@ content:
       - name: announcementContent
         label: 左侧公告内容
         type: text
-      - name: aboutStatus
-        label: 关于页 · 当前状态
-        type: string
-      - name: interestsIntro
-        label: 关于页 · 正在关注简介
-        type: text
-      - name: interests
-        label: 关于页 · 正在关注标签
-        type: string
-        list: true
-      - name: stack
-        label: 关于页 · 技术轨迹标签
-        type: string
-        list: true
-      - name: stackNote
-        label: 关于页 · 技术轨迹签名
-        type: string
 
   - name: about_settings
     label: 关于页侧栏配置

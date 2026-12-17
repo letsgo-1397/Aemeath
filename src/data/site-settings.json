@@ -6,10 +6,5 @@
 	"profileBio": "探索数学、文字以及AI生活",
 	"profileAvatar": "/assets/peppa-avatar.png",
 	"announcementTitle": "欢迎来到 MathRank",
-	"announcementContent": "这里是记录数学思考、开发实践与日常灵感的个人空间，欢迎常来看看！",
-	"aboutStatus": "探索数学、文字以及AI生活",
-	"interestsIntro": "持续关注数学思维、文字表达与 AI 工具实践。",
-	"interests": ["数学", "文字创作", "AI 应用", "效率工具"],
-	"stack": ["Astro", "TypeScript", "Python", "Markdown", "LaTeX"],
-	"stackNote": "工具会变化，解决问题的方式会留下。"
+	"announcementContent": "这里是记录数学思考、开发实践与日常灵感的个人空间，欢迎常来看看！"
 }
