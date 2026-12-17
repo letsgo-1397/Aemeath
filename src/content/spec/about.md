@@ -1,3 +1,5 @@
+---
+---
 # 关于我
 
 欢迎来到 **斐·语**！
@@ -9,5 +11,3 @@
 - **个人博客**：`https://mathrank.top/`
 - **MathRank v2**：[https://mathrank.top/v2/](https://mathrank.top/v2/)
 - **GitHub**：[letsgo-1397](https://github.com/letsgo-1397)
-
-> 站点名称、简介、头像、壁纸与更多内容都可以随时调整，持续更新中。
