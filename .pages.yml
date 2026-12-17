@@ -1,6 +1,6 @@
 media:
-  input: public/assets/uploads
-  output: /assets/uploads
+  input: public/assets
+  output: /assets
   categories: [ image ]
 
 content:
