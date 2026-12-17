@@ -4,7 +4,7 @@
 	"siteDescription": "记录数学思考、开发实践与日常灵感的个人空间。",
 	"profileName": "斐·语",
 	"profileBio": "探索数学、文字以及AI生活",
-	"profileAvatar": "/assets/peppa-avatar.png",
+	"profileAvatar": "public/assets/peppa-avatar.png",
 	"announcementTitle": "欢迎来到 斐·语",
 	"announcementContent": "这里是记录数学思考、开发实践与日常灵感的个人空间，欢迎常来看看！"
 }

@@ -1,6 +1,14 @@
 import siteSettings from "../data/site-settings.json";
 import type { SiteConfig } from "@/types/siteConfig";
 
+const normalizeAssetPath = (value?: string): string => {
+	if (!value) return "/assets/peppa-avatar.png";
+	const normalized = value.replace(/^\/?public\//, "/");
+	return normalized.startsWith("/") || /^https?:\/\//i.test(normalized)
+		? normalized
+		: `/${normalized}`;
+};
+
 // 定义站点语言
 // 语言代码，例如：'zh_CN', 'zh_TW', 'en', 'ja', 'ru'。
 const SITE_LANG = "zh_CN";
@@ -85,7 +93,7 @@ export const siteConfig: SiteConfig = {
 		// 4. 网络图片: { type: "url", value: "https://example.com/logo.png", alt: "Logo" }
 		logo: {
 			type: "image",
-			value: siteSettings.profileAvatar || "/assets/peppa-avatar.png",
+			value: normalizeAssetPath(siteSettings.profileAvatar),
 			alt: siteSettings.siteTitle,
 		},
 		// 导航栏标题

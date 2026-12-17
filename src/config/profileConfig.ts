@@ -1,8 +1,16 @@
 import siteSettings from "../data/site-settings.json";
 import type { ProfileConfig } from "../types/profileConfig";
 
+const normalizeAssetPath = (value?: string): string => {
+	if (!value) return "/assets/peppa-avatar.png";
+	const normalized = value.replace(/^\/?public\//, "/");
+	return normalized.startsWith("/") || /^https?:\/\//i.test(normalized)
+		? normalized
+		: `/${normalized}`;
+};
+
 export const profileConfig: ProfileConfig = {
-	avatar: siteSettings.profileAvatar || "/assets/peppa-avatar.png",
+	avatar: normalizeAssetPath(siteSettings.profileAvatar),
 	name: siteSettings.profileName,
 	bio: siteSettings.profileBio,
 	links: [
