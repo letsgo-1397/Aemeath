@@ -131,7 +131,12 @@ export default defineConfig({
 				if (document.documentElement.dataset.siteTheme === "pure") return true;
 				const targetPath = targetUrl.split(/[?#]/)[0] || "/";
 				const currentPath = window.location.pathname;
-				return targetPath === "/portfolio/" || currentPath === "/portfolio/";
+				return (
+					targetPath === "/portfolio/" ||
+					currentPath === "/portfolio/" ||
+					targetPath === "/v2" ||
+					targetPath.startsWith("/v2/")
+				);
 			},
 			updateHead: true,
 			updateBodyClass: false,

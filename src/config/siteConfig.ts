@@ -6,29 +6,29 @@ const SITE_LANG = "zh_CN";
 
 export const siteConfig: SiteConfig = {
 	// 站点标题
-	title: "Aemeath",
+	title: "MathRank",
 
 	// 站点副标题
-	subtitle: "请填写自己的站点副标题",
+	subtitle: "探索数学、代码与数字生活",
 
 	// Aemeath 主题版本
 	themeVersion: "V4.3.0",
 
 	// 站点 URL
-	site_url: "https://example.com",
+	site_url: "https://mathrank.top",
 
 	// 站点描述
 	description:
-		"基于 Astro 与 Svelte 的个人博客，请填写自己的站点介绍。",
+		"记录数学思考、开发实践与日常灵感的个人空间。",
 
 	// 站点关键词
 	keywords: [
+		"MathRank",
 		"Aemeath",
 		"Astro",
-		"ACGN",
-		"博客",
+		"数学",
 		"技术博客",
-		"静态博客",
+		"个人博客",
 	],
 
 	// 主题色
@@ -85,10 +85,10 @@ export const siteConfig: SiteConfig = {
 		logo: {
 			type: "image",
 			value: "/assets/ai-xiaoai-avatar.png?v=20261028",
-			alt: "Aemeath",
+			alt: "MathRank",
 		},
 		// 导航栏标题
-		title: "Aemeath",
+		title: "MathRank",
 		// 全宽导航栏，导航栏是否占满屏幕宽度
 		widthFull: false,
 		// 导航菜单对齐方式，left：左对齐，center：居中
@@ -100,7 +100,7 @@ export const siteConfig: SiteConfig = {
 	},
 
 	// 站点开始日期，用于统计运行天数
-	siteStartDate: "2026-01-01",
+	siteStartDate: "2026-12-17",
 
 	// 站点时区（IANA 时区字符串），用于格式化bangumi、rss里的构建日期时间等等..
 	// 示例："Asia/Shanghai", "UTC", 如果为空，则按照构建服务器的时区进行时区转换

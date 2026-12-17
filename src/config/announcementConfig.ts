@@ -1,8 +1,11 @@
 import type { AnnouncementConfig } from "../types/announcementConfig";
 
 export const announcementConfig: AnnouncementConfig = {
-	title: "欢迎使用 Aemeath",
-	content: "请先填写 src/config 中的站点配置，再添加自己的文章和数据。",
+	title: "欢迎来到 MathRank",
+	content: "这里是记录数学思考、开发实践与日常灵感的个人空间，欢迎常来看看！",
 	closable: true,
-	links: [{ enable: true, text: "配置说明", url: "https://github.com/Jarvis0227/Aemeath#内容与配置", external: true }],
+	links: [
+		{ enable: true, text: "关于本站", url: "/about/", external: false },
+		{ enable: true, text: "MathRank v2", url: "https://mathrank.top/v2/", external: true },
+	],
 };
