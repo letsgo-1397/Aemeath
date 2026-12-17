@@ -126,11 +126,6 @@ export const LinkPresets: Record<string, NavBarLink> = {
 		icon: "material-symbols:group",
 		pageKey: "friends",
 	},
-	Moments: {
-		name: "朋友圈",
-		url: "/moments/",
-		icon: "material-symbols:rss-feed-rounded",
-	},
 	Sponsor: {
 		name: "打赏",
 		url: "/sponsor/",

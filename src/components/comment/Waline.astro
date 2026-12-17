@@ -24,6 +24,7 @@ const config = {
 	...commentConfig.waline,
 	path: Astro.props.path,
 	dark: "html.dark",
+	noRss: true,
 	wordLimit: ["2", "300"],
 	// Umami 配置完成后，页面访问量统一由 Umami 记录，避免重复计数与额外请求。
 	...(commentConfig.waline?.visitorCount &&

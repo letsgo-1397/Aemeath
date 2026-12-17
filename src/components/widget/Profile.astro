@@ -56,8 +56,8 @@ const socialLinks = [...profileConfig.links];
 						href={item.url}
 						aria-label={item.name}
 						title={item.name}
-						target={item.name === "RSS" ? undefined : "_blank"}
-						rel={item.name === "RSS" ? undefined : "me noopener noreferrer"}
+						target="_blank"
+						rel="me noopener noreferrer"
 					>
 						<Icon is:inline name={item.icon} aria-hidden="true" />
 					</a>

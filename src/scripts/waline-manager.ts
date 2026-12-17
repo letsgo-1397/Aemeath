@@ -3735,6 +3735,7 @@ import {
 			};
 			const instance = init({
 				...runtimeConfig,
+				noRss: true,
 				imageUploader: false,
 				el: root,
 			});
