@@ -12,7 +12,7 @@ draft: false
 
 谢邀，人在教室，刚下课。（笑，怎么可能，上完课谁还有心思写这个）
 
-![下课后的教室与AI小伙伴](/assets/images/posts/ai-models-dec-2026/panel-klee.svg)
+![](/assets/images/posts/ai-models-dec-2026/panel-klee.svg)
 
 内容为截至 12 月 21 日的主流模型评价，数据综合公开榜单与官方定价，AA 指数为最高思考档的参考值。
 
@@ -37,7 +37,7 @@ draft: false
 
 一句话总结：**快用 Helium，强用 Astra/Fable，稳用 Opus，综合用 Neon。**
 
-![模型们的小比赛](/assets/images/posts/ai-models-dec-2026/panel-blue-hair.svg)
+![](/assets/images/posts/ai-models-dec-2026/panel-blue-hair.svg)
 
 测评聊完，说点我真正想说的。
 
@@ -51,7 +51,7 @@ draft: false
 
 但「证明成立」和「我们理解了它」，仍然是两件事。Lean 能核验形式系统里的推理是否从定义和前提出发推出结论；数学共同体还要追问：形式化表达对应的究竟是哪一个命题？使用的定义是否准确？证明揭示了什么结构，为什么这个结论值得关心？机器核验让「每一步对不对」更容易回答，却没有替人回答所有「这意味着什么」。
 
-![深夜备课与AI精灵](/assets/images/posts/ai-models-dec-2026/panel-rem.svg)
+![](/assets/images/posts/ai-models-dec-2026/panel-rem.svg)
 
 昨天晚上我在备指对同构的课，面对一个分参问题，我们的常规做法是不分参处理，直接研究不等式范围，如果分参需要讨论除式的正负，求导形式非常复杂，也许还要求二阶导，我多问了Gemini一句，可以分参来解决了，思考时间不到5秒钟，给我一个解答，当 $a<0$ 时，注意到当 $x=e^{\frac{1}{a}-1}$ 时，该式不成立，与条件矛盾。Ai可以很轻松的找到特殊点或者需要放缩的部分，这种灵感解答往往学生或者教师做不到。
 
@@ -61,7 +61,7 @@ draft: false
 
 或许学校则应把学生带向「答案之后」。我们仍要教会年轻人辨认一个命题、检查它的边界、解释它的意义，并追问下一个值得证明的问题。
 
-![时间错位的城市](/assets/images/posts/ai-models-dec-2026/panel-black-hair.svg)
+![](/assets/images/posts/ai-models-dec-2026/panel-black-hair.svg)
 
 科幻小说《迷宫女士》设想了一个技术奇点之后的世界。在那里，来自不同历史时期的社会通过虚拟技术彼此重叠，共同存在。
 
@@ -74,4 +74,5 @@ draft: false
 - [如何评价 Gemini Helium（氦）？- 永恒的风的回答 - 知乎](https://www.zhihu.com/question/2117404292034343238/answer/2117569610773967316)
 - [如何评价 Gemini Helium（氦）？- 哈贝达斯的回答 - 知乎](https://www.zhihu.com/question/2117404292034343238/answer/2117428061306209822)
 - [如何评价 OpenAI 发布的 GPT-6.3 Astra？- 小海子的回答 - 知乎](https://www.zhihu.com/question/2114922307508494984/answer/2118029600366276757)
-AI 10X acceleration in 2027-Elad Gil
+
+- AI 10X acceleration in 2027 - Elad Gil
