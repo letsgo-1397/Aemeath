@@ -74,4 +74,5 @@ draft: false
 - [如何评价 Gemini Helium（氦）？- 永恒的风的回答 - 知乎](https://www.zhihu.com/question/2117404292034343238/answer/2117569610773967316)
 - [如何评价 Gemini Helium（氦）？- 哈贝达斯的回答 - 知乎](https://www.zhihu.com/question/2117404292034343238/answer/2117428061306209822)
 - [如何评价 OpenAI 发布的 GPT-6.3 Astra？- 小海子的回答 - 知乎](https://www.zhihu.com/question/2114922307508494984/answer/2118029600366276757)
-AI 10X acceleration in 2027-Elad Gil
+
+- AI 10X acceleration in 2027 - Elad Gil
