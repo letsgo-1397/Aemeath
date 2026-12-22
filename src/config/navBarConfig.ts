@@ -34,6 +34,9 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		],
 	});
 
+	// 资料库（斐语自学者小程序同步清单）
+	links.push(LinkPresets.Materials);
+
 	// 站点统计
 	links.push(LinkPresets.Analytics);
 
@@ -88,6 +91,11 @@ export const LinkPresets: Record<string, NavBarLink> = {
 		name: "主页",
 		url: "/",
 		icon: "material-symbols:home",
+	},
+	Materials: {
+		name: "资料库",
+		url: "/materials/",
+		icon: "material-symbols:menu-book-rounded",
 	},
 	Travellings: {
 		name: "开往",

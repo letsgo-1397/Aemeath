@@ -1,0 +1,1074 @@
+---
+import { Icon } from "astro-icon/components";
+import materialsSettings from "@/data/materials-settings.json";
+import MainGridLayout from "@/layouts/MainGridLayout.astro";
+
+const normalizeAssetPath = (raw: unknown): string => {
+	if (typeof raw !== "string") return "";
+	const trimmed = raw.trim();
+	if (!trimmed) return "";
+	if (/^https?:\/\//.test(trimmed)) return trimmed;
+	const withoutPublic = trimmed.replace(/^public\//, "");
+	return withoutPublic.startsWith("/") ? withoutPublic : `/${withoutPublic}`;
+};
+
+const pageTitle = materialsSettings.title || "斐语自学者 · 资料库";
+const pageSubtitle =
+	materialsSettings.subtitle ||
+	"微信小程序上传新资料后自动同步，仅展示最新 10 条更新清单。网页不提供 PDF 预览与下载，请微信扫码进入小程序查看完整讲义与试卷。";
+const miniProgramName = materialsSettings.miniProgramName || "斐语自学者";
+const qrImage = normalizeAssetPath(materialsSettings.qrImage);
+const qrCaption =
+	materialsSettings.qrCaption ||
+	`微信扫码打开「${miniProgramName}」查看与收藏 PDF`;
+const qrPlaceholderHint =
+	materialsSettings.qrPlaceholderHint ||
+	`微信小程序搜「${miniProgramName}」即可进入`;
+const manifestEndpoint = "/feiyu-materials/latest.json";
+---
+
+<MainGridLayout title="资料库" description={pageSubtitle}>
+	<div
+		class="materials-page space-y-4"
+		data-materials-root
+		data-materials-endpoint={manifestEndpoint}
+		data-has-qr={qrImage ? "1" : "0"}
+		data-miniprogram-name={miniProgramName}
+	>
+		<!-- 顶部总览 + 小程序码双栏卡 -->
+		<section class="card-base materials-hero px-6 py-6 md:px-8 md:py-7">
+			<div class="materials-hero-grid">
+				<div class="materials-hero-copy">
+					<div class="materials-title-row">
+						<div class="materials-title-icon" aria-hidden="true">
+							<Icon is:inline name="material-symbols:menu-book-rounded" class="text-[1.45rem]" />
+						</div>
+						<h1 class="materials-title">{pageTitle}</h1>
+						<span class="materials-sync-pill is-loading" data-sync-pill>
+							<span class="materials-sync-dot" aria-hidden="true"></span>
+							<span data-sync-text>同步状态检查中…</span>
+						</span>
+					</div>
+
+					<p class="materials-subtitle">{pageSubtitle}</p>
+
+					<div class="materials-meta-row">
+						<span class="materials-meta-chip" data-updated-label>最近同步：读取中…</span>
+						<span class="materials-meta-chip" data-total-label hidden></span>
+					</div>
+				</div>
+
+				<!-- 小程序码卡片 -->
+				<aside class="materials-qr-card" id="feiyu-qr-card" data-qr-card>
+					{qrImage ? (
+						<button
+							type="button"
+							class="materials-qr-trigger"
+							data-open-qr-modal
+							aria-label={`放大查看「${miniProgramName}」小程序码`}
+						>
+							<img
+								src={qrImage}
+								alt={`「${miniProgramName}」微信小程序码`}
+								class="materials-qr-img"
+								loading="eager"
+							/>
+							<span class="materials-qr-zoom-hint">点击放大 / 长按识别</span>
+						</button>
+					) : (
+						<div class="materials-qr-placeholder" aria-label={`「${miniProgramName}」小程序入口`}>
+							<svg
+								class="materials-qr-svg"
+								viewBox="0 0 120 120"
+								fill="none"
+								xmlns="http://www.w3.org/2000/svg"
+								aria-hidden="true"
+							>
+								<circle cx="60" cy="60" r="46" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.5" />
+								<circle cx="60" cy="60" r="32" stroke="currentColor" stroke-width="2" opacity="0.3" />
+								<path
+									d="M46 53C46 47.477 50.477 43 56 43H64C69.523 43 74 47.477 74 53V67C74 72.523 69.523 77 64 77H56C50.477 77 46 72.523 46 67V53Z"
+									stroke="currentColor"
+									stroke-width="2.2"
+								/>
+								<path d="M54 55H66M54 61H66M54 67H61" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+							</svg>
+							<div class="materials-qr-placeholder-title">{miniProgramName}</div>
+							<div class="materials-qr-placeholder-sub">{qrPlaceholderHint}</div>
+						</div>
+					)}
+					<p class="materials-qr-caption">{qrCaption}</p>
+				</aside>
+			</div>
+		</section>
+
+		<!-- 最新 10 条资料清单 -->
+		<section class="card-base px-6 py-6 md:px-8 md:py-7">
+			<div class="materials-list-header">
+				<div class="materials-list-heading">
+					<h2 class="materials-section-title">最近更新（最新 10 条）</h2>
+					<span class="materials-section-sub">仅展示目录与简介，完整 PDF 请在小程序查阅</span>
+				</div>
+				<div class="materials-filters" data-filter-bar hidden></div>
+			</div>
+
+			<!-- 骨架屏 -->
+			<div class="materials-grid" data-skeleton>
+				<div class="materials-skeleton-card"></div>
+				<div class="materials-skeleton-card"></div>
+				<div class="materials-skeleton-card"></div>
+				<div class="materials-skeleton-card"></div>
+			</div>
+
+			<!-- 正式列表 -->
+			<div class="materials-grid" data-materials-list hidden></div>
+
+			<!-- 空态 / 异常态 -->
+			<div class="materials-empty" data-materials-empty hidden>
+				<div class="materials-empty-icon" aria-hidden="true">
+					<Icon is:inline name="material-symbols:menu-book-rounded" class="text-[2rem]" />
+				</div>
+				<p class="materials-empty-title" data-empty-title>等待小程序首次同步资料清单</p>
+				<p class="materials-empty-desc" data-empty-desc>
+					老师在「{miniProgramName}」小程序上传新资料或点击「同步清单到网站」后，这里会自动展示最新 10 条更新目录。
+				</p>
+				<button type="button" class="materials-retry-btn" data-retry-btn hidden>
+					重新加载
+				</button>
+			</div>
+		</section>
+
+		<!-- 放大小程序码弹窗（仅上传小程序码后启用） -->
+		{qrImage && (
+			<div class="materials-qr-modal" data-qr-modal hidden role="dialog" aria-modal="true" aria-label="小程序码预览">
+				<div class="materials-qr-modal-backdrop" data-close-qr-modal></div>
+				<div class="materials-qr-modal-panel">
+					<img src={qrImage} alt={`「${miniProgramName}」微信小程序码`} class="materials-qr-modal-img" />
+					<p class="materials-qr-modal-text">{qrCaption}</p>
+					<button type="button" class="materials-qr-modal-close" data-close-qr-modal>
+						关闭
+					</button>
+				</div>
+			</div>
+		)}
+	</div>
+</MainGridLayout>
+
+<script is:inline>
+	(() => {
+		const runtimeKey = "__mathrankMaterialsRuntime";
+		const runtime = window[runtimeKey] || {
+			activeRoot: null,
+			cleanup: null,
+			eventsBound: false,
+			hooksBound: false,
+			scheduledFrame: 0,
+		};
+
+		const clearActiveRuntime = () => {
+			if (typeof runtime.cleanup === "function") {
+				runtime.cleanup();
+				runtime.cleanup = null;
+			}
+			runtime.activeRoot = null;
+		};
+
+		const formatFileSize = (bytes) => {
+			const n = Number(bytes || 0);
+			if (!Number.isFinite(n) || n <= 0) return "";
+			if (n < 1024) return `${n} B`;
+			if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+			return `${(n / (1024 * 1024)).toFixed(1)} MB`;
+		};
+
+		const formatSyncTime = (iso) => {
+			if (!iso) return "等待首次同步";
+			const d = new Date(iso);
+			if (Number.isNaN(d.getTime())) return "已同步";
+			try {
+				return new Intl.DateTimeFormat("zh-CN", {
+					timeZone: "Asia/Shanghai",
+					year: "numeric",
+					month: "2-digit",
+					day: "2-digit",
+					hour: "2-digit",
+					minute: "2-digit",
+					hour12: false,
+				}).format(d);
+			} catch {
+				return d.toISOString().slice(0, 16).replace("T", " ");
+			}
+		};
+
+		const isSafeLocalCover = (url) =>
+			typeof url === "string" &&
+			/^\/feiyu-materials\/covers\/[A-Za-z0-9._-]+(\?v=[A-Za-z0-9]+)?$/.test(url);
+
+		const setupMaterialsPage = () => {
+			const root = document.querySelector("[data-materials-root]");
+			if (!root) {
+				clearActiveRuntime();
+				return;
+			}
+			if (runtime.activeRoot === root) return;
+
+			clearActiveRuntime();
+			runtime.activeRoot = root;
+
+			const endpoint = root.getAttribute("data-materials-endpoint") || "/feiyu-materials/latest.json";
+			const hasQr = root.getAttribute("data-has-qr") === "1";
+			const miniProgramName = root.getAttribute("data-miniprogram-name") || "斐语自学者";
+
+			const syncPill = root.querySelector("[data-sync-pill]");
+			const syncText = root.querySelector("[data-sync-text]");
+			const updatedLabel = root.querySelector("[data-updated-label]");
+			const totalLabel = root.querySelector("[data-total-label]");
+			const filterBar = root.querySelector("[data-filter-bar]");
+			const skeleton = root.querySelector("[data-skeleton]");
+			const listEl = root.querySelector("[data-materials-list]");
+			const emptyEl = root.querySelector("[data-materials-empty]");
+			const emptyTitle = root.querySelector("[data-empty-title]");
+			const emptyDesc = root.querySelector("[data-empty-desc]");
+			const retryBtn = root.querySelector("[data-retry-btn]");
+			const qrCard = root.querySelector("[data-qr-card]");
+			const qrModal = root.querySelector("[data-qr-modal]");
+
+			let allItems = [];
+			let activeSubject = "全部";
+			let controller = null;
+			const cleanups = [];
+
+			const on = (el, evt, fn) => {
+				if (!el) return;
+				el.addEventListener(evt, fn);
+				cleanups.push(() => el.removeEventListener(evt, fn));
+			};
+
+			const openQrGuide = () => {
+				if (hasQr && qrModal) {
+					qrModal.hidden = false;
+					return;
+				}
+				if (qrCard) {
+					qrCard.scrollIntoView({ behavior: "smooth", block: "center" });
+					qrCard.classList.remove("is-highlighted");
+					void qrCard.offsetWidth;
+					qrCard.classList.add("is-highlighted");
+				}
+			};
+
+			const closeQrModal = () => {
+				if (qrModal) qrModal.hidden = true;
+			};
+
+			root.querySelectorAll("[data-open-qr-modal]").forEach((btn) => {
+				on(btn, "click", openQrGuide);
+			});
+			root.querySelectorAll("[data-close-qr-modal]").forEach((btn) => {
+				on(btn, "click", closeQrModal);
+			});
+			on(document, "keydown", (e) => {
+				if (e.key === "Escape") closeQrModal();
+			});
+
+			const renderFilters = () => {
+				if (!filterBar) return;
+				const subjects = Array.from(
+					new Set(allItems.map((it) => String(it.subject || "").trim()).filter(Boolean))
+				);
+				if (subjects.length <= 1) {
+					filterBar.hidden = true;
+					filterBar.innerHTML = "";
+					return;
+				}
+				const options = ["全部", ...subjects];
+				filterBar.innerHTML = "";
+				for (const sub of options) {
+					const btn = document.createElement("button");
+					btn.type = "button";
+					btn.className = `materials-filter-pill${sub === activeSubject ? " is-active" : ""}`;
+					btn.textContent = sub;
+					btn.addEventListener("click", () => {
+						activeSubject = sub;
+						renderFilters();
+						renderCards();
+					});
+					filterBar.appendChild(btn);
+				}
+				filterBar.hidden = false;
+			};
+
+			const renderCards = () => {
+				if (!listEl || !emptyEl) return;
+				const filtered =
+					activeSubject === "全部"
+						? allItems
+						: allItems.filter((it) => String(it.subject || "").trim() === activeSubject);
+
+				listEl.innerHTML = "";
+				if (!filtered.length) {
+					listEl.hidden = true;
+					emptyEl.hidden = false;
+					if (emptyTitle) {
+						emptyTitle.textContent = allItems.length
+							? `「${activeSubject}」暂无近期更新`
+							: "等待小程序首次同步资料清单";
+					}
+					if (emptyDesc) {
+						emptyDesc.textContent = allItems.length
+							? "试试切换「全部」查看最近更新的其他学科资料。"
+							: `老师在「${miniProgramName}」小程序上传新资料或点击「同步清单到网站」后，这里会自动展示最新 10 条更新目录。`;
+					}
+					if (retryBtn) retryBtn.hidden = true;
+					return;
+				}
+
+				emptyEl.hidden = true;
+				listEl.hidden = false;
+
+				for (const item of filtered) {
+					const card = document.createElement("article");
+					card.className = "material-card";
+
+					const top = document.createElement("div");
+					top.className = "material-card-top";
+
+					if (isSafeLocalCover(item.coverUrl)) {
+						const thumbWrap = document.createElement("div");
+						thumbWrap.className = "material-thumb";
+						const img = document.createElement("img");
+						img.src = item.coverUrl;
+						img.alt = item.title || "资料封面";
+						img.loading = "lazy";
+						img.addEventListener("error", () => {
+							thumbWrap.remove();
+						});
+						thumbWrap.appendChild(img);
+						top.appendChild(thumbWrap);
+					} else {
+						const badge = document.createElement("div");
+						badge.className = "material-thumb material-thumb-fallback";
+						badge.setAttribute("aria-hidden", "true");
+						const badgeText = document.createElement("span");
+						badgeText.textContent = (item.subject || "资").slice(0, 2);
+						badge.appendChild(badgeText);
+						top.appendChild(badge);
+					}
+
+					const body = document.createElement("div");
+					body.className = "material-card-body";
+
+					const titleRow = document.createElement("div");
+					titleRow.className = "material-card-title-row";
+
+					if (item.pinned) {
+						const pin = document.createElement("span");
+						pin.className = "material-pin-badge";
+						pin.textContent = "置顶";
+						titleRow.appendChild(pin);
+					}
+
+					const titleEl = document.createElement("h3");
+					titleEl.className = "material-card-title";
+					titleEl.textContent = item.title || "未命名资料";
+					titleRow.appendChild(titleEl);
+					body.appendChild(titleRow);
+
+					const tagsRow = document.createElement("div");
+					tagsRow.className = "material-tags";
+					const tagItems = [];
+					if (item.stage) tagItems.push({ text: item.stage, primary: true });
+					if (item.subject) tagItems.push({ text: item.subject, primary: true });
+					if (Array.isArray(item.tags)) {
+						for (const t of item.tags.slice(0, 3)) {
+							const clean = String(t || "").trim();
+							if (clean && !tagItems.some((x) => x.text === clean)) {
+								tagItems.push({ text: clean, primary: false });
+							}
+						}
+					}
+					for (const tg of tagItems) {
+						const pill = document.createElement("span");
+						pill.className = `material-tag${tg.primary ? " is-primary" : ""}`;
+						pill.textContent = tg.text;
+						tagsRow.appendChild(pill);
+					}
+					if (tagItems.length) body.appendChild(tagsRow);
+
+					if (item.summary) {
+						const summaryEl = document.createElement("p");
+						summaryEl.className = "material-summary";
+						summaryEl.textContent = item.summary;
+						body.appendChild(summaryEl);
+					}
+
+					top.appendChild(body);
+					card.appendChild(top);
+
+					const footer = document.createElement("div");
+					footer.className = "material-card-footer";
+
+					const meta = document.createElement("span");
+					meta.className = "material-meta-date";
+					const sizeStr = formatFileSize(item.fileSize);
+					const dateStr = item.dateText || "近期更新";
+					meta.textContent = sizeStr ? `${dateStr} · ${sizeStr}` : dateStr;
+					footer.appendChild(meta);
+
+					const cta = document.createElement("button");
+					cta.type = "button";
+					cta.className = "material-scan-hint";
+					cta.textContent = "扫码在小程序查看 PDF";
+					cta.addEventListener("click", openQrGuide);
+					footer.appendChild(cta);
+
+					card.appendChild(footer);
+					listEl.appendChild(card);
+				}
+			};
+
+			const loadManifest = async () => {
+				if (controller) controller.abort();
+				controller = new AbortController();
+				if (skeleton) skeleton.hidden = false;
+				if (listEl) listEl.hidden = true;
+				if (emptyEl) emptyEl.hidden = true;
+
+				try {
+					const resp = await fetch(`${endpoint}?t=${Date.now()}`, {
+						cache: "no-store",
+						signal: controller.signal,
+					});
+					if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+					const data = await resp.json();
+					const items = Array.isArray(data?.items) ? data.items.slice(0, 10) : [];
+					allItems = items;
+					activeSubject = "全部";
+
+					if (skeleton) skeleton.hidden = true;
+					if (updatedLabel) {
+						updatedLabel.textContent = `最近同步：${formatSyncTime(data?.updatedAt)}`;
+					}
+					if (totalLabel) {
+						const total = Number(data?.totalPublished || items.length);
+						if (total > 0) {
+							totalLabel.textContent = `小程序共收录 ${total} 份公开资料`;
+							totalLabel.hidden = false;
+						} else {
+							totalLabel.hidden = true;
+						}
+					}
+					if (syncPill && syncText) {
+						syncPill.classList.remove("is-loading", "is-error");
+						if (items.length > 0) {
+							syncPill.classList.add("is-ready");
+							syncText.textContent = `已自动同步 · 最新 ${items.length} 条`;
+						} else {
+							syncPill.classList.add("is-idle");
+							syncText.textContent = "已接通 · 待首次同步";
+						}
+					}
+
+					renderFilters();
+					renderCards();
+				} catch (err) {
+					if (err?.name === "AbortError") return;
+					if (skeleton) skeleton.hidden = true;
+					if (listEl) listEl.hidden = true;
+					if (emptyEl) emptyEl.hidden = false;
+					if (syncPill && syncText) {
+						syncPill.classList.remove("is-loading", "is-ready");
+						syncPill.classList.add("is-error");
+						syncText.textContent = "清单加载失败";
+					}
+					if (emptyTitle) emptyTitle.textContent = "暂时无法获取最新资料清单";
+					if (emptyDesc) emptyDesc.textContent = "网络开小差了，可以直接微信扫码进小程序查看全部资料，或点击下方重试。";
+					if (retryBtn) retryBtn.hidden = false;
+				}
+			};
+
+			on(retryBtn, "click", loadManifest);
+
+			runtime.cleanup = () => {
+				if (controller) controller.abort();
+				for (const fn of cleanups.splice(0)) fn();
+			};
+
+			loadManifest();
+		};
+
+		const scheduleInit = () => {
+			if (runtime.scheduledFrame) cancelAnimationFrame(runtime.scheduledFrame);
+			runtime.scheduledFrame = requestAnimationFrame(() => {
+				runtime.scheduledFrame = 0;
+				setupMaterialsPage();
+			});
+		};
+
+		const bindSwupHooks = () => {
+			if (runtime.hooksBound || !window.swup?.hooks) return;
+			window.swup.hooks.on("visit:start", clearActiveRuntime);
+			window.swup.hooks.on("content:replace", scheduleInit);
+			window.swup.hooks.on("page:view", scheduleInit);
+			runtime.hooksBound = true;
+		};
+
+		if (!runtime.eventsBound) {
+			for (const evt of [
+				"astro:page-load",
+				"astro:after-swap",
+				"swup:contentReplaced",
+				"swup:content:replace",
+				"swup:page:view",
+			]) {
+				document.addEventListener(evt, scheduleInit);
+			}
+			document.addEventListener("astro:before-swap", clearActiveRuntime);
+			document.addEventListener("swup:enable", bindSwupHooks);
+			runtime.eventsBound = true;
+		}
+
+		bindSwupHooks();
+		window[runtimeKey] = runtime;
+		scheduleInit();
+	})();
+</script>
+
+<style is:global>
+	.materials-hero-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 216px;
+		gap: 1.5rem;
+		align-items: center;
+	}
+
+	@media (max-width: 768px) {
+		.materials-hero-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.materials-title-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.7rem;
+		margin-bottom: 0.85rem;
+	}
+
+	.materials-title-icon {
+		width: 2.1rem;
+		height: 2.1rem;
+		border-radius: 0.65rem;
+		background: var(--primary);
+		color: #ffffff;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex: 0 0 auto;
+	}
+
+	.materials-title {
+		font-size: 1.65rem;
+		font-weight: 700;
+		line-height: 1.25;
+		color: var(--deep-text, #1f2937);
+		margin: 0;
+	}
+
+	:root.dark .materials-title {
+		color: #f3f4f6;
+	}
+
+	.materials-sync-pill {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.22rem 0.68rem;
+		border-radius: 999px;
+		font-size: 0.75rem;
+		font-weight: 600;
+		background: rgba(60, 105, 84, 0.12);
+		color: #2f6b50;
+	}
+
+	:root.dark .materials-sync-pill {
+		background: rgba(74, 222, 128, 0.14);
+		color: #86efac;
+	}
+
+	.materials-sync-pill.is-error {
+		background: rgba(220, 38, 38, 0.12);
+		color: #dc2626;
+	}
+
+	.materials-sync-dot {
+		width: 0.45rem;
+		height: 0.45rem;
+		border-radius: 999px;
+		background: currentColor;
+	}
+
+	.materials-subtitle {
+		font-size: 0.94rem;
+		line-height: 1.7;
+		color: var(--content-meta, #6b7280);
+		margin: 0 0 1rem;
+	}
+
+	.materials-meta-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.55rem;
+	}
+
+	.materials-meta-chip {
+		font-size: 0.78rem;
+		padding: 0.25rem 0.7rem;
+		border-radius: 0.55rem;
+		background: var(--btn-regular-bg, rgba(0, 0, 0, 0.04));
+		color: var(--content-meta, #6b7280);
+	}
+
+	.materials-qr-card {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		padding: 1rem;
+		border-radius: 1rem;
+		border: 1px solid var(--line-divider, rgba(0, 0, 0, 0.08));
+		background: var(--btn-regular-bg, rgba(0, 0, 0, 0.02));
+		transition: box-shadow 0.25s ease, border-color 0.25s ease;
+	}
+
+	.materials-qr-card.is-highlighted {
+		border-color: #3c6954;
+		box-shadow: 0 0 0 4px rgba(60, 105, 84, 0.2);
+	}
+
+	.materials-qr-trigger {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.35rem;
+		background: transparent;
+		border: 0;
+		padding: 0;
+		cursor: zoom-in;
+	}
+
+	.materials-qr-img {
+		width: 148px;
+		height: 148px;
+		border-radius: 0.85rem;
+		object-fit: contain;
+		background: #ffffff;
+		padding: 6px;
+		box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+	}
+
+	.materials-qr-zoom-hint {
+		font-size: 0.7rem;
+		color: var(--content-meta, #6b7280);
+	}
+
+	.materials-qr-placeholder {
+		width: 100%;
+		padding: 0.8rem 0.5rem 0.45rem;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.35rem;
+		color: #3c6954;
+	}
+
+	:root.dark .materials-qr-placeholder {
+		color: #86efac;
+	}
+
+	.materials-qr-svg {
+		width: 78px;
+		height: 78px;
+	}
+
+	.materials-qr-placeholder-title {
+		font-size: 0.9rem;
+		font-weight: 700;
+	}
+
+	.materials-qr-placeholder-sub {
+		font-size: 0.72rem;
+		line-height: 1.45;
+		color: var(--content-meta, #6b7280);
+	}
+
+	.materials-qr-caption {
+		margin: 0.55rem 0 0;
+		font-size: 0.75rem;
+		line-height: 1.45;
+		color: var(--content-meta, #6b7280);
+	}
+
+	.materials-list-header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 0.85rem;
+		margin-bottom: 1.2rem;
+	}
+
+	.materials-section-title {
+		font-size: 1.2rem;
+		font-weight: 700;
+		margin: 0;
+		color: var(--deep-text, #1f2937);
+	}
+
+	:root.dark .materials-section-title {
+		color: #f3f4f6;
+	}
+
+	.materials-section-sub {
+		display: block;
+		margin-top: 0.2rem;
+		font-size: 0.8rem;
+		color: var(--content-meta, #6b7280);
+	}
+
+	.materials-filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem;
+	}
+
+	.materials-filter-pill {
+		border: 1px solid var(--line-divider, rgba(0, 0, 0, 0.08));
+		background: var(--btn-regular-bg, rgba(0, 0, 0, 0.03));
+		color: var(--content-meta, #4b5563);
+		border-radius: 999px;
+		padding: 0.25rem 0.78rem;
+		font-size: 0.8rem;
+		font-weight: 500;
+		cursor: pointer;
+		transition: all 0.18s ease;
+	}
+
+	.materials-filter-pill:hover {
+		border-color: var(--primary);
+		color: var(--primary);
+	}
+
+	.materials-filter-pill.is-active {
+		background: var(--primary);
+		border-color: var(--primary);
+		color: #ffffff;
+	}
+
+	.materials-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1rem;
+	}
+
+	@media (max-width: 768px) {
+		.materials-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.material-card {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 0.85rem;
+		padding: 1.05rem;
+		border-radius: 0.95rem;
+		border: 1px solid var(--line-divider, rgba(0, 0, 0, 0.08));
+		background: var(--card-bg, #ffffff);
+		transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+	}
+
+	.material-card:hover {
+		transform: translateY(-2px);
+		border-color: rgba(60, 105, 84, 0.38);
+		box-shadow: 0 8px 22px rgba(0, 0, 0, 0.05);
+	}
+
+	.material-card-top {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.9rem;
+	}
+
+	.material-thumb {
+		width: 82px;
+		height: 82px;
+		border-radius: 0.7rem;
+		overflow: hidden;
+		flex: 0 0 auto;
+		background: #f6f4ef;
+		border: 1px solid rgba(30, 29, 27, 0.08);
+	}
+
+	:root.dark .material-thumb {
+		background: rgba(255, 255, 255, 0.06);
+		border-color: rgba(255, 255, 255, 0.08);
+	}
+
+	.material-thumb img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+
+	.material-thumb-fallback {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-weight: 700;
+		font-size: 1.05rem;
+		color: #3c6954;
+		letter-spacing: 0.05em;
+	}
+
+	:root.dark .material-thumb-fallback {
+		color: #86efac;
+	}
+
+	.material-card-body {
+		min-width: 0;
+		flex: 1 1 auto;
+	}
+
+	.material-card-title-row {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.4rem;
+		margin-bottom: 0.45rem;
+	}
+
+	.material-pin-badge {
+		flex: 0 0 auto;
+		font-size: 0.68rem;
+		font-weight: 600;
+		padding: 0.1rem 0.42rem;
+		border-radius: 0.35rem;
+		background: rgba(60, 105, 84, 0.14);
+		color: #3c6954;
+		margin-top: 0.16rem;
+	}
+
+	:root.dark .material-pin-badge {
+		background: rgba(134, 239, 172, 0.16);
+		color: #86efac;
+	}
+
+	.material-card-title {
+		margin: 0;
+		font-size: 1rem;
+		font-weight: 700;
+		line-height: 1.4;
+		color: var(--deep-text, #1f2937);
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+
+	:root.dark .material-card-title {
+		color: #f3f4f6;
+	}
+
+	.material-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem;
+		margin-bottom: 0.45rem;
+	}
+
+	.material-tag {
+		font-size: 0.72rem;
+		padding: 0.12rem 0.5rem;
+		border-radius: 0.4rem;
+		background: var(--btn-regular-bg, rgba(0, 0, 0, 0.05));
+		color: var(--content-meta, #6b7280);
+	}
+
+	.material-tag.is-primary {
+		background: rgba(59, 130, 246, 0.1);
+		color: var(--primary, #3b82f6);
+		font-weight: 500;
+	}
+
+	.material-summary {
+		margin: 0;
+		font-size: 0.84rem;
+		line-height: 1.55;
+		color: var(--content-meta, #6b7280);
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+
+	.material-card-footer {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+		padding-top: 0.65rem;
+		border-top: 1px dashed var(--line-divider, rgba(0, 0, 0, 0.08));
+		font-size: 0.76rem;
+	}
+
+	.material-meta-date {
+		color: var(--content-meta, #8b8f97);
+	}
+
+	.material-scan-hint {
+		border: 0;
+		background: transparent;
+		padding: 0;
+		font-size: 0.76rem;
+		font-weight: 600;
+		color: #3c6954;
+		cursor: pointer;
+	}
+
+	.material-scan-hint:hover {
+		text-decoration: underline;
+	}
+
+	:root.dark .material-scan-hint {
+		color: #86efac;
+	}
+
+	.materials-skeleton-card {
+		height: 148px;
+		border-radius: 0.95rem;
+		background: linear-gradient(
+			90deg,
+			rgba(148, 163, 184, 0.1) 25%,
+			rgba(148, 163, 184, 0.2) 50%,
+			rgba(148, 163, 184, 0.1) 75%
+		);
+		background-size: 200% 100%;
+		animation: materials-shimmer 1.4s infinite;
+	}
+
+	@keyframes materials-shimmer {
+		0% {
+			background-position: 200% 0;
+		}
+		100% {
+			background-position: -200% 0;
+		}
+	}
+
+	.materials-empty {
+		text-align: center;
+		padding: 2.5rem 1rem;
+		color: var(--content-meta, #6b7280);
+	}
+
+	.materials-empty-icon {
+		width: 3.5rem;
+		height: 3.5rem;
+		border-radius: 999px;
+		margin: 0 auto 0.85rem;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: var(--btn-regular-bg, rgba(0, 0, 0, 0.04));
+		color: var(--primary);
+	}
+
+	.materials-empty-title {
+		font-size: 1rem;
+		font-weight: 600;
+		color: var(--deep-text, #1f2937);
+		margin: 0 0 0.4rem;
+	}
+
+	:root.dark .materials-empty-title {
+		color: #f3f4f6;
+	}
+
+	.materials-empty-desc {
+		font-size: 0.86rem;
+		max-width: 30rem;
+		margin: 0 auto;
+		line-height: 1.6;
+	}
+
+	.materials-retry-btn {
+		margin-top: 1rem;
+		border: 0;
+		border-radius: 0.6rem;
+		padding: 0.45rem 1rem;
+		background: var(--primary);
+		color: #ffffff;
+		font-size: 0.85rem;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.materials-qr-modal {
+		position: fixed;
+		inset: 0;
+		z-index: 90;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 1.5rem;
+	}
+
+	.materials-qr-modal[hidden] {
+		display: none;
+	}
+
+	.materials-qr-modal-backdrop {
+		position: absolute;
+		inset: 0;
+		background: rgba(15, 23, 42, 0.56);
+		backdrop-filter: blur(4px);
+	}
+
+	.materials-qr-modal-panel {
+		position: relative;
+		z-index: 1;
+		width: min(320px, 100%);
+		background: #ffffff;
+		border-radius: 1.25rem;
+		padding: 1.4rem;
+		text-align: center;
+		box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+	}
+
+	.materials-qr-modal-img {
+		width: 230px;
+		height: 230px;
+		object-fit: contain;
+		margin: 0 auto 0.8rem;
+		display: block;
+	}
+
+	.materials-qr-modal-text {
+		margin: 0 0 1rem;
+		font-size: 0.85rem;
+		color: #4b5563;
+	}
+
+	.materials-qr-modal-close {
+		border: 0;
+		border-radius: 0.6rem;
+		padding: 0.45rem 1.25rem;
+		background: #1e1d1b;
+		color: #ffffff;
+		font-size: 0.85rem;
+		cursor: pointer;
+	}
+</style>

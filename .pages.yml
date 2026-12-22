@@ -207,3 +207,33 @@ content:
             type: image
             options:
               media: assets
+
+  - name: materials_settings
+    label: 资料库设置（小程序码）
+    type: file
+    path: src/data/materials-settings.json
+    format: json
+    fields:
+      - name: title
+        label: 页面主标题
+        type: string
+        required: true
+      - name: subtitle
+        label: 顶部说明文案
+        type: text
+      - name: miniProgramName
+        label: 小程序名称
+        type: string
+        default: 斐语自学者
+      - name: qrImage
+        label: 小程序码图片
+        type: image
+        options:
+          media: assets
+      - name: qrCaption
+        label: 小程序码下方引导语
+        type: string
+      - name: qrPlaceholderHint
+        label: 未上传小程序码时的占位提示
+        type: string
+
