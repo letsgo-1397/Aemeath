@@ -447,10 +447,10 @@ const initialLayoutClass =
     object-position: center !important;
   }
 
-  /* Preserve every cover's source ratio in previews and keep its full
-     content visible in both homepage layouts. */
+  /* All post cards share one cover box (2/1 in grid mode); covers fill it
+     with object-cover so card sizes stay uniform regardless of source ratio. */
   #post-list-container.grid-mode :global(.post-card-wrapper.post-card-full-preview .cover-image-container img) {
-    object-fit: contain !important;
+    object-fit: cover !important;
     object-position: center !important;
   }
 
@@ -458,14 +458,13 @@ const initialLayoutClass =
     aspect-ratio: 2 / 1 !important;
   }
 
-  /* Monthly covers stay fully visible when readers switch the homepage to list mode. */
   #post-list-container.list-mode :global(.post-card-wrapper.has-monthly-badge .cover-image-container img) {
-    object-fit: contain !important;
+    object-fit: cover !important;
     object-position: center !important;
   }
 
   #post-list-container.list-mode :global(.post-card-wrapper.post-card-full-preview .cover-image-container img) {
-    object-fit: contain !important;
+    object-fit: cover !important;
     object-position: center !important;
   }
 
