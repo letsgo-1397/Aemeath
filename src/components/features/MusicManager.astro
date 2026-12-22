@@ -97,10 +97,35 @@ const managerConfigStr = JSON.stringify({
     // ── Audio element (persistent, attached to body) ────────
     var audio = document.createElement('audio');
     audio.crossOrigin = 'anonymous';
-    audio.preload = 'none';
+    audio.preload = 'metadata';
     audio.pause();
     audio.style.display = 'none';
     document.body.appendChild(audio);
+
+    // ── Next-track silent prefetcher (warms browser immutable cache) ──
+    var prefetchedUrls = Object.create(null);
+    var prefetchTimer = null;
+
+    function prefetchUrl(url) {
+        if (!url || prefetchedUrls[url]) return;
+        prefetchedUrls[url] = true;
+        fetch(url, { mode: 'cors', credentials: 'omit', cache: 'force-cache' })
+            .then(function (r) { return r.arrayBuffer(); })
+            .catch(function () { delete prefetchedUrls[url]; });
+    }
+
+    function scheduleNeighborPrefetch(index) {
+        if (prefetchTimer) {
+            clearTimeout(prefetchTimer);
+            prefetchTimer = null;
+        }
+        if (!state.playlist || state.playlist.length < 2) return;
+        prefetchTimer = setTimeout(function () {
+            var nextIdx = (index + 1) % state.playlist.length;
+            var nextTrack = state.playlist[nextIdx];
+            if (nextTrack && nextTrack.url) prefetchUrl(nextTrack.url);
+        }, 1200);
+    }
 
     // ── State ────────────────────────────────────────────────
     var loadVersion = 0; // incremented on each loadTrack to discard stale play() results
@@ -219,6 +244,7 @@ const managerConfigStr = JSON.stringify({
         var track = state.playlist[index];
         var ver = ++loadVersion;
 
+        audio.preload = autoPlay ? 'auto' : 'metadata';
         audio.src = track.url;
 
         loadLyrics(track);
@@ -260,6 +286,7 @@ const managerConfigStr = JSON.stringify({
 
         if (audio.paused) {
             var ver = ++loadVersion;
+            audio.preload = 'auto';
             setLoading(true);
             audio.play().then(function () {
                 if (ver !== loadVersion) return;
@@ -402,6 +429,7 @@ const managerConfigStr = JSON.stringify({
         setLoading(false);
         state.isPlaying = true;
         emitPlayState();
+        scheduleNeighborPrefetch(state.currentIndex);
     });
 
     audio.addEventListener('pause', function () {
