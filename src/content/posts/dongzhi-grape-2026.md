@@ -15,7 +15,7 @@ draft: false
 
 其实这首歌和冬至的团圆没有半毛钱关系。黄伟文写的是失意，写的是悉心栽种、全力灌注，所得竟不如别个后辈收成时。葡萄本该在夏秋成熟，到了冬至还在下雨，这果子多半是没指望了。而很多人不管这些，凭第一句歌词就把冬至和这首歌绑在了一起，一绑就是很多年。
 
-![當初的堅持，現已令你很懷疑](/assets/images/posts/dongzhi-grape-2026/moon-lyrics.svg)
+![](/assets/images/posts/dongzhi-grape-2026/moon-lyrics.svg)
 
 
 我倒觉得，绑得对。（请忽略我是Eason的真爱粉）
@@ -24,30 +24,30 @@ draft: false
 
 人的一生里也有这样的节点。读书、工作、恋爱，样样全力灌注，收成却不如人。起点不如人，土壤不如人，阳光也不如人。这一次，你真的很介意。黄伟文从来不写假大空的安慰，他先承认你的委屈：对，就是不公平，你介意是应该的。
 
-![陈奕迅舞台](/assets/images/posts/dongzhi-grape-2026/tears.svg)
+![](/assets/images/posts/dongzhi-grape-2026/tears.svg)
 
 
 然后他说，你要静候，再静候。就算失收，始终要守。
 
-![問到何時葡萄先熟透](/assets/images/posts/dongzhi-grape-2026/fridge-magnet.svg)
+![](/assets/images/posts/dongzhi-grape-2026/fridge-magnet.svg)
 
 
 大学时听这首歌，以为唱的是自救。后来才明白，唱的是静候。
 守的不是某个结果，是守住自己——不因失败摆烂，也不为寂寞将就。最遗憾的不是失败，是本可以坚持，却提前换了人生。
 
-![但見旁人談情何引誘](/assets/images/posts/dongzhi-grape-2026/concert-screen.svg)
+![](/assets/images/posts/dongzhi-grape-2026/concert-screen.svg)
 
 
 我喜欢陈奕迅，《富士山下》和《最佳损友》听得最多，而《葡萄成熟时》往往不在常听的歌单里，可每年冬至，我还是会点开它。就好像平时说不出口的话，要等一个节气才能有机会说。
 
-![年轻时的陈奕迅](/assets/images/posts/dongzhi-grape-2026/young-eason.svg)
+![](/assets/images/posts/dongzhi-grape-2026/young-eason.svg)
 
 
 留低击伤你的石头，从错误里吸收。
 我觉得这句是全歌的骨架了。
 那些伤害过你的人、摔过的跤、流过的泪，也许以后能释怀，但是是忘记不了的。也许丰收月份尚未到，也许这一辈子都等不到那个月份。但还有另一种可能：把爱过的、痛过的、错过的，统统酿成醇酒。葡萄不一定非要变成葡萄，它可以变成酒。成熟的不是葡萄，而是经历了这个过程的自己。
 
-![仍可一醉自救](/assets/images/posts/dongzhi-grape-2026/self-rescue.svg)
+![](/assets/images/posts/dongzhi-grape-2026/self-rescue.svg)
 
 
 应该怎么爱，可惜书里从没记载。终于摸出来，但岁月却不回来。错的爱，乃必经的配菜。配菜不是主角，可没有配菜，主菜也没什么滋味。
@@ -58,11 +58,11 @@ draft: false
 
 这是整首歌最温柔的一笔。在你不知道的地方，也有人和你一样，在各自的葡萄园里劳作，等葡萄成熟。你们未必相遇，但知道有人也在等，夜就没那么长了。
 
-![海滩上的两只猫](/assets/images/posts/dongzhi-grape-2026/cats.svg)
+![](/assets/images/posts/dongzhi-grape-2026/cats.svg)
 
 
 
-![STOP WHINING](/assets/images/posts/dongzhi-grape-2026/stop-whining.svg)
+![](/assets/images/posts/dongzhi-grape-2026/stop-whining.svg)
 
 今夜冬至。饺子也好，汤圆也罢，歌先放起来。谁都辛酸过，哪个没有。
 

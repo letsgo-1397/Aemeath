@@ -325,6 +325,7 @@ const minutes = remarkPluginFrontmatter.minutes;
           "post-card-image",
           "w-full md:w-(--coverWidth)",
           "aspect-2/1 md:aspect-auto",
+          "min-h-0 overflow-hidden",
           "relative md:absolute md:top-4 md:bottom-4 md:right-4",
         ]}
       >
@@ -345,7 +346,7 @@ const minutes = remarkPluginFrontmatter.minutes;
             src={processedImage}
             basePath={getFileDirFromPath(entry.filePath || "")}
             alt="Cover Image of the Post"
-            class="w-full h-full"
+            class="absolute inset-0 w-full h-full"
             preview={true}
             preserveAspectRatio={true}
             loading={loading}
@@ -737,6 +738,8 @@ const minutes = remarkPluginFrontmatter.minutes;
     margin: 0 !important;
     border-radius: var(--radius-large) var(--radius-large) 0 0 !important;
     max-height: none !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
     aspect-ratio: 2/1 !important;
   }
 

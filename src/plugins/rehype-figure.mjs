@@ -1,9 +1,9 @@
-import { h } from "hastscript";
 import { visit } from "unist-util-visit";
 import { shouldAddNoReferrer } from "../utils/image-utils.ts";
 
 /**
- * 将带有 alt 文本的图片转换为包含 figcaption 的 figure 元素的 rehype 插件
+ * 图片 rehype 插件：仅按需补 referrerpolicy。
+ * 站点惯例为图片不带图注，alt 只作无障碍文本，不再渲染为 figcaption。
  *
  * @returns {Function} A transformer function for the rehype plugin
  */
@@ -34,31 +34,8 @@ export default function rehypeFigure() {
 				imgProps.referrerpolicy = "no-referrer";
 			}
 
-			// 获取 alt 属性
-			const alt = imgProps.alt;
-
-			// 如果没有 alt 属性或 alt 为空字符串，则只更新属性并保持原样
-			if (!alt || alt.trim() === "") {
-				node.properties = imgProps;
-				return;
-			}
-
-			// 创建 figure 元素，包含处理后的 img 和居中的 figcaption
-			const figure = h("figure", [
-				// 使用原始属性的 img 节点
-				h("img", {
-					...imgProps,
-				}),
-				h("figcaption", alt),
-			]);
-
-			// 居中显示
-			const centerFigure = h("center", figure);
-
-			// 替换当前的 img 节点为 figure 节点
-			if (parent && typeof index === "number") {
-				parent.children[index] = centerFigure;
-			}
+			// 不生成 figcaption：图片就是图片，下面不给说明
+			node.properties = imgProps;
 		});
 	};
 }
