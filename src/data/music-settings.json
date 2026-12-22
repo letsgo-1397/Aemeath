@@ -1,0 +1,62 @@
+{
+  "showInNavbar": true,
+  "volume": 0.7,
+  "playMode": "list",
+  "showLyrics": false,
+  "playlist": [
+    {
+      "name": "Sacred Play Secret Place",
+      "artist": "纯音乐",
+      "url": "/music/01-Sacred-PlaySecret-Place.mp3",
+      "cover": ""
+    },
+    {
+      "name": "Felicity",
+      "artist": "纯音乐",
+      "url": "/music/02-Felicity.mp3",
+      "cover": ""
+    },
+    {
+      "name": "Experience",
+      "artist": "纯音乐",
+      "url": "/music/03-Experience.mp3",
+      "cover": ""
+    },
+    {
+      "name": "Counter Attack",
+      "artist": "纯音乐",
+      "url": "/music/04-Counter-Attack.mp3",
+      "cover": ""
+    },
+    {
+      "name": "Bittersweet Chocolate",
+      "artist": "纯音乐",
+      "url": "/music/05-Bittersweet-Chocolate.mp3",
+      "cover": ""
+    },
+    {
+      "name": "Nop",
+      "artist": "纯音乐",
+      "url": "/music/06-Nop.mp3",
+      "cover": ""
+    },
+    {
+      "name": "making an entrance",
+      "artist": "纯音乐",
+      "url": "/music/07-making-an-entrance.mp3",
+      "cover": ""
+    },
+    {
+      "name": "花日",
+      "artist": "纯音乐",
+      "url": "/music/08-hua-ri.mp3",
+      "cover": ""
+    },
+    {
+      "name": "Track in Time",
+      "artist": "纯音乐",
+      "url": "/music/09-Track-in-Time.mp3",
+      "cover": ""
+    }
+  ]
+}

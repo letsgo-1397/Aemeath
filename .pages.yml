@@ -154,3 +154,56 @@ content:
       - name: body
         label: 开源项目内容
         type: rich-text
+
+  - name: music_settings
+    label: 音乐播放器歌单
+    type: file
+    path: src/data/music-settings.json
+    format: json
+    fields:
+      - name: showInNavbar
+        label: 在顶栏显示播放入口
+        type: boolean
+        default: true
+      - name: playMode
+        label: 默认播放模式
+        type: select
+        default: list
+        options:
+          values:
+            - value: list
+              label: 列表循环
+            - value: random
+              label: 随机播放
+            - value: one
+              label: 单曲循环
+      - name: volume
+        label: 默认音量（0 到 1）
+        type: number
+        default: 0.7
+      - name: showLyrics
+        label: 显示歌词按钮
+        type: boolean
+        default: false
+      - name: playlist
+        label: 歌曲列表（音频放服务器 /music/ 目录）
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: 歌名
+            type: string
+            required: true
+          - name: artist
+            label: 歌手 / 分类
+            type: string
+            default: 纯音乐
+          - name: url
+            label: 音频路径（如 /music/xxx.mp3）
+            type: string
+            required: true
+          - name: cover
+            label: 封面图片（可选）
+            type: image
+            options:
+              media: assets
