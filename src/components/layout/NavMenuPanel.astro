@@ -71,8 +71,8 @@ const getLinkIcon = (item: NavBarLink, fallback: string) =>
 					src={profileConfig.avatar || ""}
 					alt={`${mobileProfileName}头像`}
 					class="mobile-profile-avatar"
-					loading="eager"
-					fetchpriority="high"
+					loading="lazy"
+					decoding="async"
 					widths={[160]}
 					sizes="88px"
 				/>
@@ -157,7 +157,7 @@ const getLinkIcon = (item: NavBarLink, fallback: string) =>
 					data-active-paths={!child.external ? normalizePath(child.url) : ""}
 					>
 										{child.external && child.iconImage ? (
-											<img src={child.iconImage} alt="" aria-hidden="true" class="mobile-nav-item-icon object-contain" loading="eager" decoding="async" />
+											<img src={child.iconImage} alt="" aria-hidden="true" class="mobile-nav-item-icon object-contain" loading="lazy" decoding="async" />
 										) : (
 											<Icon is:inline name={getLinkIcon(child, "material-symbols:arrow-forward-rounded")} class="mobile-nav-item-icon" />
 										)}
@@ -181,7 +181,7 @@ const getLinkIcon = (item: NavBarLink, fallback: string) =>
 						data-active-paths={group.activePaths.join("|")}
 					>
 						{group.external && group.iconImage ? (
-							<img src={group.iconImage} alt="" aria-hidden="true" class="mobile-nav-item-icon object-contain" loading="eager" decoding="async" />
+							<img src={group.iconImage} alt="" aria-hidden="true" class="mobile-nav-item-icon object-contain" loading="lazy" decoding="async" />
 						) : (
 							<Icon is:inline name={getLinkIcon(group, "material-symbols:arrow-forward-rounded")} class="mobile-nav-item-icon" />
 						)}
